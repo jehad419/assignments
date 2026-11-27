@@ -1,0 +1,59 @@
+{% extends 'base.html' %}
+
+{% block title %}Student List{% endblock %}
+
+{% block content %}
+
+<section class="student-section">
+
+    <div class="section-header">
+        <h2>Student List</h2>
+        <a href="{% url 'student_create' %}" class="add-btn">
+            + Add Student
+        </a>
+    </div>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Email</th>
+                <th>Age</th>
+                <th>Department</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+
+        <tbody>
+
+            {% for student in students %}
+
+            <tr>
+                <td>{{ student.name }}</td>
+                <td>{{ student.email }}</td>
+                <td>{{ student.age }}</td>
+                <td>{{ student.department }}</td>
+
+                <td class="actions">
+                    <a href="{% url 'student_detail' student.pk %}" class="view-btn">View</a>
+
+                    <a href="{% url 'student_update' student.pk %}" class="edit-btn">Edit</a>
+
+                    <a href="{% url 'student_delete' student.pk %}" class="delete-btn">Delete</a>
+                </td>
+            </tr>
+
+            {% empty %}
+
+            <tr>
+                <td colspan="5">No students found.</td>
+            </tr>
+
+            {% endfor %}
+
+        </tbody>
+    </table>
+
+</section>
+
+{% endblock %}
